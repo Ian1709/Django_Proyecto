@@ -1,14 +1,34 @@
 from django.shortcuts import render
-from django.http import HttpResponse
 
 def sumar(request, num1, num2):
-    resultado = num1 + num2
-    return HttpResponse(f"<h1>La suma de {num1} + {num2} = {resultado}</h1>")
+    context = {
+        'titulo': 'Suma',
+        'operacion': 'Resultado de la Suma',
+        'num1': num1,
+        'num2': num2,
+        'simbolo': '+',
+        'resultado': num1 + num2
+    }
+    return render(request, 'operaciones_tarea/resultado.html', context)
 
 def restar(request, num1, num2):
-    resultado = num1 - num2
-    return HttpResponse(f"<h1>La resta de {num1} - {num2} = {resultado}</h1>")
+    context = {
+        'titulo': 'Resta',
+        'operacion': 'Resultado de la Resta',
+        'num1': num1,
+        'num2': num2,
+        'simbolo': '-',
+        'resultado': num1 - num2
+    }
+    return render(request, 'operaciones_tarea/resultado.html', context)
 
 def multiplicar(request, num1, num2):
-    resultado = num1 * num2
-    return HttpResponse(f"<h1>La multiplicación de {num1} * {num2} = {resultado}</h1>")
+    context = {
+        'titulo': 'Multiplicación',
+        'operacion': 'Resultado de la Multiplicación',
+        'num1': num1,
+        'num2': num2,
+        'simbolo': '×',
+        'resultado': num1 * num2
+    }
+    return render(request, 'operaciones_tarea/resultado.html', context)
